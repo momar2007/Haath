@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haath · a robot hand that copies yours</title>
+<meta name="description" content="Show your hand to the webcam and a 3D robot hand copies every finger. Built by Muhammad Mahmood.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.js", "three/addons/": "./lib/three/addons/" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="en">Haath</span><span class="ur" lang="ur" dir="rtl">ہاتھ</span></div>
+  <p class="tag">Show your hand to the camera. The robot hand copies every finger.</p>
+</header>
+
+<main class="layout">
+  <section class="stage glass" aria-label="3D robot hand">
+    <div id="stage"></div>
+    <div class="stage-hud">
+      <span class="pill" id="status" aria-live="polite">Press Start camera to begin</span>
+      <span class="pill dim" id="fps"></span>
+    </div>
+    <p class="hint">Drag to turn the robot · scroll to zoom</p>
+  </section>
+
+  <aside class="side">
+    <section class="cam glass" aria-label="Webcam">
+      <div class="cam-box">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="cam-start" id="camStart">
+          <button class="main big" id="startBtn">Start camera</button>
+          <p>Your video never leaves your computer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls glass">
+      <button id="mirrorBtn" aria-pressed="true">Mirror mode</button>
+      <button id="flipBtn">Flip palm</button>
+      <button id="viewBtn">Reset view</button>
+      <p class="small">Robot showing the back of its hand? Make a fist once, or press <b>Flip palm</b>.</p>
+    </section>
+
+    <section class="how glass">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Find:</b> an AI model finds 21 points on your hand.</li>
+        <li><b>Measure:</b> vector math (dot products) turns those points into joint angles.</li>
+        <li><b>Move:</b> the robot's joints are set to those angles (forward kinematics).</li>
+      </ol>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">Made by Muhammad Mahmood · Hand tracking by Google MediaPipe · 3D by three.js</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
