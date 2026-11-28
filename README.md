@@ -5,7 +5,7 @@ A 3D robot hand that copies your hand in real time through the webcam. Built wit
   <img width="49%" alt="Haath: front view of the robot hand following my hand through the webcam" src="https://github.com/user-attachments/assets/6819ea44-7e98-4053-9733-d6e837fbbb18" />
 </p>
 
-**Try it live:** https://momar2007.github.io/haath (Chrome, with a webcam)
+**Try it live:** https://momar2007.github.io/Haath/
 
 Made by Muhammad Mahmood.
 
